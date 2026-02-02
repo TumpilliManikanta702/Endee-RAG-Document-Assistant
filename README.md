@@ -70,7 +70,7 @@ Endee Vector Search
 ↓
 Top-K Relevant Chunks
 ↓
-LLM (OpenAI / Gemini)
+LLM (OpenAI / Gemini / Groq)
 ↓
 Grounded Answer + Sources
 
@@ -84,7 +84,7 @@ Grounded Answer + Sources
 | Embeddings | SentenceTransformers (`all-MiniLM-L6-v2`) |
 | Vector DB | Endee (local mode) |
 | Retrieval | Cosine similarity |
-| LLM | OpenAI / Gemini |
+| LLM | OpenAI / Gemini / Groq
 | UI | Streamlit |
 | Language | Python |
 
