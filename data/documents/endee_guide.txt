@@ -1,0 +1,179 @@
+# Endee: High-Performance Vector Database
+
+## What is Endee?
+
+Endee is a high-performance vector database designed for semantic search and similarity matching. It provides fast, scalable nearest neighbor search capabilities for applications that need to work with vector embeddings at scale.
+
+## Key Features
+
+**Lightning-Fast Search**: Optimized for sub-millisecond query latencies even with millions of vectors.
+
+**Scalability**: Handles billions of vectors and thousands of dimensions efficiently.
+
+**Multi-Dimensional Indexing**: Advanced indexing structures enable rapid similarity searches.
+
+**REST API**: Simple HTTP-based API for easy integration into applications.
+
+**Flexible Metrics**: Supports cosine, Euclidean, and other similarity metrics.
+
+**Metadata Filtering**: Attach and filter by metadata alongside vector operations.
+
+**Docker Support**: Easy deployment using containerization.
+
+## Architecture
+
+Endee is built with performance as the primary goal:
+
+### Indexing Structure
+Endee uses sophisticated nearest neighbor algorithms that organize vectors in multi-dimensional space to enable fast retrieval. The indexing approach balances memory usage with query speed.
+
+### Query Processing
+When a query comes in:
+1. The query vector is received
+2. The index is traversed to find nearest neighbors
+3. Results are ranked by similarity score
+4. Top-k results are returned with scores
+
+### Storage
+Vectors are stored in an efficient binary format with metadata alongside. The system optimizes disk usage while maintaining fast access times.
+
+## API Overview
+
+### Create Index
+```
+POST /api/v1/indexes
+{
+  "name": "documents",
+  "dimension": 384,
+  "metric": "cosine"
+}
+```
+
+### Upsert Vectors
+```
+POST /api/v1/indexes/{index_name}/upsert
+{
+  "vectors": [
+    {
+      "id": "1",
+      "values": [0.1, 0.2, ...],
+      "metadata": {"text": "...", "source": "..."}
+    }
+  ]
+}
+```
+
+### Query Vectors
+```
+POST /api/v1/indexes/{index_name}/query
+{
+  "vector": [0.1, 0.2, ...],
+  "top_k": 5
+}
+```
+
+### Delete Index
+```
+DELETE /api/v1/indexes/{index_name}
+```
+
+## Performance Characteristics
+
+**Query Latency**: Average query response time is typically under 10ms for millions of vectors.
+
+**Indexing Speed**: Can ingest thousands of vectors per second.
+
+**Memory Efficiency**: Uses optimized data structures to minimize memory overhead.
+
+**Scalability**: Linear scaling with the number of vectors up to billions.
+
+## Use Cases
+
+### Semantic Search
+Find documents, articles, or content based on meaning rather than keywords.
+
+### Recommendation Systems
+Recommend products, content, or connections based on similarity to user preferences.
+
+### Duplicate Detection
+Identify near-duplicate or similar items in large datasets.
+
+### Image Search
+Search for visually similar images using CNN embeddings.
+
+### Question Answering
+Retrieve relevant documents to answer user questions accurately.
+
+### Clustering
+Group similar items together based on their embeddings.
+
+## Deployment
+
+Endee can be deployed as a Docker container, making it easy to integrate into modern application stacks. The containerized approach provides:
+
+- Consistent environments across development and production
+- Easy scaling through container orchestration
+- Simple version management and updates
+- Clear separation of concerns in microservices architectures
+
+### Running Endee with Docker
+
+```bash
+docker run -p 8080:8080 endeeio/endee-server:latest
+```
+
+## Comparison with Other Solutions
+
+**vs. Pinecone**: Endee offers self-hosted deployment; Pinecone is cloud-only.
+
+**vs. Milvus**: Endee focuses on simplicity and performance; Milvus offers more advanced features.
+
+**vs. Weaviate**: Endee is lighter weight; Weaviate includes more built-in AI features.
+
+**vs. FAISS**: Endee provides a full service with API; FAISS is a library requiring custom integration.
+
+## Best Practices for Endee
+
+1. **Choose Appropriate Embedding Model**: Select embeddings that match your domain and query patterns.
+
+2. **Batch Operations**: Use batch upsert operations for better throughput when ingesting data.
+
+3. **Monitor Performance**: Track query latencies and adjust top_k values based on your accuracy vs. speed requirements.
+
+4. **Index Organization**: Use multiple indexes for different domains or data types.
+
+5. **Metadata Strategy**: Store relevant metadata with vectors for filtering and providing context.
+
+6. **Regular Backups**: In production, implement backup strategies for your vector data.
+
+## Endee in RAG Systems
+
+Endee is particularly well-suited for RAG applications because:
+
+- **Fast Retrieval**: Sub-millisecond queries ensure responsive user experiences
+- **Flexible Metadata**: Store document text and source information alongside vectors
+- **Easy Integration**: RESTful API makes it simple to integrate with any application
+- **Scalability**: Grows with your document collection without degraded performance
+- **Reliability**: Docker deployment provides consistency and reproducibility
+
+## Future Roadmap
+
+Endee continues to evolve with planned features including:
+
+- Advanced filtering capabilities
+- Multi-metric support
+- Distributed indexing for larger-than-memory datasets
+- Enhanced monitoring and observability
+- Community-contributed plugins and extensions
+
+## Getting Started with Endee
+
+To start using Endee:
+
+1. **Pull the Docker Image**: `docker pull endeeio/endee-server:latest`
+2. **Run the Container**: Set up environment variables and ports
+3. **Create an Index**: Define your vector space (dimensions and metric)
+4. **Ingest Vectors**: Upload your embeddings with metadata
+5. **Start Querying**: Submit queries and retrieve similar vectors
+
+Endee provides a powerful, performant foundation for building semantic search and RAG applications at scale.
